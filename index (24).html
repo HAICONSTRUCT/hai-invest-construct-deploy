@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>H.A.I | Real Estate Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-light:#E8D4A0;--gold-dark:#A68B3D;--navy:#0A0E1F;--navy-light:#1a1f3a;--text-primary:rgba(255,255,255,.95);--text-secondary:rgba(255,255,255,.7);--text-muted:rgba(255,255,255,.5)}*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:var(--text-primary);min-height:100vh;padding:40px 30px;line-height:1.5}.container{max-width:1400px;margin:0 auto}.header{text-align:center;margin-bottom:40px}.header h1{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;letter-spacing:4px;margin-bottom:12px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-transform:uppercase}.header .tagline{font-size:1rem;color:var(--text-secondary);font-weight:300;letter-spacing:.5px;margin-bottom:10px}.header .audience{font-size:.9rem;color:var(--text-secondary);font-weight:300;line-height:1.7;max-width:1000px;margin:0 auto}.header .audience strong{color:var(--gold);font-weight:500}.divider{height:1px;background:linear-gradient(90deg,transparent 0%,var(--gold) 50%,transparent 100%);margin:20px auto;max-width:400px}.cta-primary{display:inline-block;padding:14px 40px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);border:none;color:var(--navy);font-size:.95rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;text-decoration:none;transition:all .3s ease;cursor:pointer;margin:8px;box-shadow:0 8px 30px rgba(201,168,76,.4)}.cta-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,168,76,.6)}.samples-link{display:block;margin-top:12px;color:var(--text-muted);font-size:.85rem;font-weight:300;text-decoration:none;border-bottom:1px solid transparent;transition:all .3s}.samples-link:hover{color:var(--gold);border-bottom-color:var(--gold)}.choice-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:30px auto}.choice-card{background:rgba(255,255,255,.03);border:2px solid rgba(201,168,76,.3);padding:20px 18px;border-radius:6px;cursor:pointer;transition:all .3s;text-align:center}.choice-card:hover{border-color:var(--gold);transform:translateY(-3px);background:rgba(201,168,76,.08)}.choice-card h3{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.4rem;margin-bottom:10px;font-weight:400}.choice-card p{color:var(--text-secondary);font-size:.82rem;line-height:1.5;margin-bottom:12px}.choice-card .process-steps{text-align:left;margin:12px 0;padding:12px;background:rgba(0,0,0,.2);border-radius:4px}.choice-card .process-steps div{font-size:.75rem;color:var(--text-muted);margin:5px 0;padding-left:15px;position:relative}.choice-card .process-steps div::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.7rem}.choice-card .icon{font-size:2rem;margin-bottom:8px}.choice-card .btn{display:inline-block;padding:8px 20px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;margin-top:8px}.choice-card:hover .btn{background:var(--gold);color:var(--navy)}.services{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin:40px 0}.service-card{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.2);padding:30px 25px;transition:all .4s ease;position:relative;overflow:hidden}.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent 0%,var(--gold) 50%,transparent 100%)}.service-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 15px 40px rgba(0,0,0,.3)}.service-icon{width:50px;height:50px;margin:0 auto 15px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(201,168,76,.3);border-radius:50%}.service-icon svg{width:25px;height:25px;stroke:var(--gold);fill:none;stroke-width:1.5}.service-number{font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(201,168,76,.08);position:absolute;top:15px;right:20px;font-weight:300}.service-card h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:12px;color:var(--text-primary);text-align:center}.service-card .subtitle{font-size:.9rem;color:var(--text-muted);margin-bottom:20px;font-weight:300;letter-spacing:.5px;text-align:center}.feature-list{list-style:none;margin:15px 0}.feature-list li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem;color:var(--text-secondary);font-weight:300;display:flex;align-items:flex-start}.feature-list li::before{content:'—';color:var(--gold);margin-right:10px;font-weight:300;flex-shrink:0}.report-types{font-size:.75rem;color:var(--text-muted);margin-top:4px;line-height:1.4}.file-types{font-size:.75rem;color:var(--gold-light);margin-top:4px;font-style:italic}.sample-btn{display:inline-block;margin-top:15px;padding:10px 24px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:all .3s;font-weight:400;cursor:pointer;border-radius:2px}.sample-btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}.footer{text-align:center;margin-top:50px;padding-top:30px;border-top:1px solid rgba(201,168,76,.2);font-size:.85rem;color:var(--text-muted);font-weight:300}.footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid transparent;transition:all .3s}.footer a:hover{border-bottom-color:var(--gold)}.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);animation:fadeIn .4s ease}.modal.show{display:flex;align-items:center;justify-content:center}.modal-content{background:linear-gradient(135deg,#131829 0%,#0A0E1F 100%);border:1px solid var(--gold);max-width:1200px;width:90%;max-height:85vh;overflow-y:auto;position:relative;padding:60px}.close{position:absolute;right:40px;top:40px;color:var(--gold);font-size:2rem;font-weight:300;cursor:pointer;transition:all .3s}.close:hover{transform:rotate(90deg)}.modal h3{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);margin-bottom:40px;text-align:center}.modal h4{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;color:var(--gold-light);margin:35px 0 15px;border-bottom:1px solid rgba(201,168,76,.2);padding-bottom:10px}.modal p{color:var(--text-secondary);line-height:1.9;margin:15px 0;font-weight:300;font-size:1rem}.form-group{margin:25px 0}.form-group label{display:block;color:var(--gold);font-size:.95rem;margin-bottom:10px;letter-spacing:.5px;font-weight:400}.form-group input{width:100%;padding:15px;background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.3);color:var(--text-primary);font-size:1rem;font-family:'Inter',sans-serif;transition:all .3s;font-weight:300}.form-group input:focus{outline:0;border-color:var(--gold);background:rgba(255,255,255,.05)}.form-group input[type=checkbox]{width:auto;margin-right:10px}.checkbox-group{display:flex;align-items:center;margin:25px 0}.checkbox-group label{margin:0;color:var(--text-secondary);font-weight:300;font-size:.95rem}.checkbox-group a{color:var(--gold);cursor:pointer;border-bottom:1px solid var(--gold)}.submit-btn{width:100%;padding:18px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-size:1rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .4s;margin-top:30px;font-weight:500}.submit-btn:hover{background:var(--gold);color:var(--navy)}.trial-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.3);padding:30px;margin:30px 0}.trial-box h4{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold);margin-bottom:20px;text-align:center;border:none;padding:0}.trial-box ul{list-style:none;padding:0}.trial-box li{padding:12px 0;color:var(--text-secondary);font-weight:300;border-bottom:1px solid rgba(255,255,255,.05)}.trial-box li::before{content:'—';color:var(--gold);margin-right:10px}.note-box{background:rgba(255,165,0,.05);border-left:2px solid #D4A574;padding:25px;margin:25px 0}.note-box p{color:var(--text-secondary);font-size:.95rem;margin:8px 0}.sample-card{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.2);padding:35px;margin:25px 0;transition:all .3s}.sample-card:hover{border-color:var(--gold)}.sample-card h4{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:15px;border:none;padding:0}.sample-card h5{font-size:1.2rem;color:var(--gold);margin:20px 0 10px;font-weight:400}.risk-section{border-left:2px solid var(--gold);padding-left:25px;margin:25px 0}.risk-section h5{color:var(--gold);font-size:1.1rem;margin-bottom:12px}.risk-section p{font-size:.95rem;line-height:1.8}.process-flow{display:flex;align-items:center;justify-content:space-between;margin:30px 0;padding:25px;background:rgba(201,168,76,.03);border:1px solid rgba(201,168,76,.2);border-radius:8px}.process-step{flex:1;text-align:center;position:relative}.process-step:not(:last-child)::after{content:'→';position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.5rem}.process-step h5{color:var(--gold);font-size:1.1rem;margin-bottom:10px}.process-step p{color:var(--text-muted);font-size:.85rem;line-height:1.5}.process-step .file-icon{font-size:2rem;margin-bottom:10px}.criteria-box{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.3);padding:25px;margin:25px 0;border-radius:8px}.criteria-box h5{color:var(--gold);font-size:1.1rem;margin-bottom:15px}.criteria-box .criteria-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.criteria-box .criteria-item{color:var(--text-secondary);font-size:.9rem;padding:8px 0}.criteria-box .criteria-item strong{color:var(--gold-light)}.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin:40px 0}.pricing-tier{background:rgba(255,255,255,.02);border:1px solid rgba(201,168,76,.2);padding:40px 30px;text-align:center;transition:all .4s;position:relative}.pricing-tier:hover{border-color:var(--gold);transform:translateY(-5px)}.pricing-tier.featured{border-color:var(--gold);background:rgba(201,168,76,.05)}.pricing-tier.featured::before{content:'RECOMMENDED';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);padding:5px 20px;font-size:.75rem;letter-spacing:1px;font-weight:500}.pricing-tier h4{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:20px;font-weight:400}.pricing-tier .price{font-size:3rem;color:var(--gold);margin:20px 0;font-weight:300}.pricing-tier .price span{font-size:1.1rem;font-weight:300}.pricing-tier ul{list-style:none;padding:0;margin:25px 0}.pricing-tier li{padding:10px 0;color:var(--text-muted);font-size:.9rem;font-weight:300;border-bottom:1px solid rgba(255,255,255,.03)}.pricing-tier .free-highlight{color:#4ADE80;font-weight:600;font-size:1rem}.pricing-tier .discount-highlight{color:#FFA500;font-weight:600;font-size:1rem}.exec-summary{background:rgba(74,222,128,.03);border:1px solid rgba(74,222,128,.2);padding:35px;margin:30px 0}.exec-summary h4{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:#7DD3AE;margin-bottom:25px;border:none}.exec-summary .section{margin:25px 0}.exec-summary .section h5{color:var(--gold-light);font-size:1.1rem;margin-bottom:12px;font-weight:400}.exec-summary ul{list-style:none;padding:0}.exec-summary li{padding:8px 0;color:var(--text-secondary);font-size:.95rem;font-weight:300}.success-msg{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3);padding:25px;text-align:center;margin-top:25px;display:none}.success-msg h4{color:#7DD3AE;margin-bottom:10px}.metric-highlight{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);padding:20px;margin:20px 0;border-radius:4px}.metric-highlight h5{color:var(--gold);font-size:1.05rem;margin-bottom:12px;font-weight:500}.metric-highlight .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:15px}.metric-highlight .metric-item{text-align:center;padding:15px;background:rgba(0,0,0,.2);border-radius:4px}.metric-highlight .metric-value{font-size:1.8rem;color:var(--gold-light);font-weight:600;display:block;margin-bottom:5px}.metric-highlight .metric-label{font-size:.85rem;color:var(--text-muted)}.network-badge{background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.3);padding:15px 25px;border-radius:4px;display:inline-block;margin:20px 0}.network-badge strong{color:#7DD3AE;font-size:1.05rem}.detail-section{background:rgba(255,255,255,.015);border-left:3px solid rgba(201,168,76,.4);padding:20px 25px;margin:20px 0}.detail-section h6{color:var(--gold);font-size:1rem;margin-bottom:10px;font-weight:500}.detail-section p{font-size:.92rem;line-height:1.8;margin:8px 0}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@media (max-width:1024px){.services{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr 1fr}.process-flow{flex-direction:column}.process-step:not(:last-child)::after{content:'↓';right:auto;top:auto;bottom:-15px;left:50%;transform:translateX(-50%)}.choice-cards{grid-template-columns:1fr}.metric-highlight .metric-grid{grid-template-columns:1fr}}@media (max-width:768px){.header h1{font-size:1.4rem}.pricing-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+<h1>H.A.I Invest & Construct</h1>
+<p class="tagline">Next-Generation Real Estate • AI-Powered Analysis Tools • Full Project Lifecycle Analysis</p>
+<p class="audience"><strong>Comprehensive market intelligence</strong> — In-depth search across published listings and databases worldwide • Access to <strong>off-market opportunities</strong> within the H.Investments NL B.V. network • <strong>Professional-grade construction analysis</strong> delivered in minutes • <strong>Advanced risk assessment</strong> to identify technical and financial exposures • <strong>Data-driven decision support</strong> with investor-ready documentation</p>
+</header>
+
+<section class="services">
+<article class="service-card">
+<div class="service-number">01</div>
+<div class="service-icon">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+<polyline points="9 22 9 12 15 12 15 22"></polyline>
+</svg>
+</div>
+<h2>H.A.I Construct</h2>
+<p class="subtitle">Construction intelligence and risk analysis</p>
+<ul class="feature-list">
+<li>
+<div>
+<strong>20 Professional Report Types:</strong>
+<div class="report-types">Construction Risk Analysis • Financial Risk Analysis • BOQ (Bill of Quantities) • Business Plan • KPI Report • Budget Breakdown • Cash Flow Forecast • Feasibility Study • Site Assessment • Progress Report • NCR Assessment • HSEC (Health, Safety, Environment, Compliance) • QA/QC (Quality Assurance/Control) • Cost Estimation • Schedule Planning • Material Specifications • Executive Summary • Design Log • Permits Log • Procurement Schedule</div>
+</div>
+</li>
+<li>Upload: Word, PDF, Excel, photos, drawings (DWG), specs</li>
+<li>AI-powered analysis in minutes</li>
+<li>Add documents anytime for instant updates</li>
+</ul>
+<button class="sample-btn" onclick="showSampleModal('reports')">View Sample</button>
+</article>
+
+<article class="service-card">
+<div class="service-number">02</div>
+<div class="service-icon">
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+<polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+<line x1="12" y1="22.08" x2="12" y2="12"></line>
+</svg>
+</div>
+<h2>H.A.I Invest</h2>
+<p class="subtitle">Market search and opportunity analysis</p>
+<ul class="feature-list">
+<li>Search 50+ cities by YOUR criteria: capital, loans, rates, returns, risk, property type</li>
+<li>H.Investments NL B.V. network off-market deals</li>
+<li>Live market intelligence & analytics</li>
+<li>Executive Summary reports with full financial analysis</li>
+</ul>
+<button class="sample-btn" onclick="showSampleModal('results')">View Sample</button>
+</article>
+</section>
+
+<h3 style="font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.6rem;font-weight:400;margin:40px 0 20px;text-align:center">Choose Your Free Trial</h3>
+<div class="choice-cards">
+<div class="choice-card" onclick="showSignupModal('invest')">
+<div class="icon">💎</div>
+<h3>H.A.I Invest</h3>
+<p>Find optimized investment options instantly across 50+ global markets</p>
+<div class="process-steps">
+<div>Enter criteria</div>
+<div>AI searches markets</div>
+<div>Get top 3 matches</div>
+<div>Review summaries</div>
+</div>
+<div class="btn">Start Trial</div>
+</div>
+<div class="choice-card" onclick="showSignupModal('construct')">
+<div class="icon">🏗️</div>
+<h3>H.A.I Construct</h3>
+<p>Full project lifecycle analysis from design to delivery</p>
+<div class="process-steps">
+<div>Upload docs</div>
+<div>AI analyzes 20 reports</div>
+<div>Get analysis</div>
+<div>Add docs anytime</div>
+</div>
+<div class="btn">Start Trial</div>
+</div>
+<div class="choice-card" onclick="showSignupModal('both')">
+<div class="icon">⭐</div>
+<h3>Both Apps</h3>
+<p>Complete toolkit for investment search and project management</p>
+<div class="process-steps">
+<div>Search opportunities</div>
+<div>Upload documents</div>
+<div>Instant analysis</div>
+<div>Full lifecycle</div>
+</div>
+<div class="btn">Start Trial</div>
+</div>
+</div>
+
+<div style="text-align:center;margin:40px 0">
+<button class="cta-primary" onclick="showPricingModal()">View Pricing</button>
+<br>
+<a href="#samples" class="samples-link" onclick="document.querySelector('.services').scrollIntoView({behavior:'smooth'});return false">↓ View Free Samples Above</a>
+</div>
+
+<footer class="footer">
+<p>Beta Programme — Limited Access | <a href="mailto:office@hiinvestment.info">office@hiinvestment.info</a> | <a href="#" onclick="showTermsModal();return false">Terms & Conditions</a></p>
+<p style="margin-top:10px;font-size:.8rem">H.Investments NL B.V. | Netherlands</p>
+</footer>
+</div>
+
+<div id="signupModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('signup')">&times;</span>
+<h3>Request Access</h3>
+
+<div class="trial-box">
+<h4>Complimentary Trial Access</h4>
+<div id="app1Trial" style="display:none">
+<p style="color:var(--text-secondary);margin-bottom:20px;text-align:center">H.A.I Construct Trial</p>
+<ul>
+<li>3-report trial allocation</li>
+<li>Upload technical documentation</li>
+<li>Complete AI analysis and recommendations</li>
+<li>Reports delivered in minutes</li>
+<li>Subject to AI platform capacity limits</li>
+</ul>
+</div>
+<div id="app2Trial" style="display:none">
+<p style="color:var(--text-secondary);margin-bottom:20px;text-align:center">H.A.I Invest Trial</p>
+<ul>
+<li>3-search trial allocation</li>
+<li>Top 3 current results per search</li>
+<li>Executive Summary reports</li>
+<li>Access to 50+ international markets</li>
+<li>Subject to AI platform capacity limits</li>
+</ul>
+<div class="note-box">
+<p><strong>Seller/Representative Contact Information:</strong></p>
+<p>Direct contact details require an active subscription (monthly €12.99 or annual €249) or pay-per-report access (€4.99 per Executive Summary).</p>
+</div>
+</div>
+<div id="bothTrial" style="display:none">
+<p style="color:var(--text-secondary);margin-bottom:20px;text-align:center">Both Apps Trial</p>
+<ul>
+<li>H.A.I Construct: 3-report allocation</li>
+<li>H.A.I Invest: 3-search allocation</li>
+<li>Full access to all features for both tools</li>
+<li>Experience the complete platform</li>
+<li>Subject to AI platform capacity limits</li>
+</ul>
+<div class="note-box">
+<p><strong>Note:</strong> This trial gives you access to both H.A.I Construct and H.A.I Invest so you can experience the full power of our platform.</p>
+</div>
+</div>
+</div>
+
+<form id="signupForm" onsubmit="handleSignup(event)">
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="fullName" required placeholder="John Smith">
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" id="email" required placeholder="john.smith@company.com">
+</div>
+<div class="form-group">
+<label>Company Name (Optional)</label>
+<input type="text" id="company" placeholder="Your Company Ltd.">
+</div>
+<div class="form-group">
+<label>Password</label>
+<input type="password" id="password" required placeholder="Minimum 8 characters">
+</div>
+<div class="form-group">
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword" required placeholder="Re-enter password">
+</div>
+<div class="checkbox-group">
+<input type="checkbox" id="agreeTerms" required>
+<label>I agree to the <a onclick="showTermsModal()">Terms & Conditions</a></label>
+</div>
+<button type="submit" class="submit-btn">Request Trial Access</button>
+</form>
+<div id="successMessage" class="success-msg">
+<h4>Access Request Submitted</h4>
+<p>Please check your email for login credentials. Your trial access is now active.</p>
+</div>
+</div>
+</div>
+
+<div id="pricingModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('pricing')">&times;</span>
+<h3>Service Pricing</h3>
+
+<h4 style="text-align:center;margin:40px 0 30px">H.A.I Construct</h4>
+<div class="pricing-grid">
+<div class="pricing-tier">
+<h4>Trial Access</h4>
+<div class="price">€0</div>
+<p style="color:var(--text-muted);font-size:.9rem;margin:15px 0">3-report allocation</p>
+<ul>
+<li>All 20 report types</li>
+<li>Document upload</li>
+<li>Email support</li>
+<li>Instant activation</li>
+</ul>
+</div>
+<div class="pricing-tier">
+<h4>Per Report</h4>
+<div class="price">€4.99</div>
+<p style="color:var(--text-muted);font-size:.9rem;margin:15px 0">No commitment</p>
+<ul>
+<li>All 20 report types</li>
+<li>Reports in minutes</li>
+<li>Priority support</li>
+</ul>
+</div>
+<div class="pricing-tier">
+<h4>Monthly</h4>
+<div class="price">€24.99<span>/mo</span></div>
+<p style="color:var(--text-muted);font-size:.9rem;margin:15px 0">Fair use policy</p>
+<ul>
+<li>Unlimited reports*</li>
+<li>Subject to capacity</li>
+<li>Priority processing</li>
+<li class="discount-highlight">+ H.A.I Invest 50% OFF</li>
+</ul>
+</div>
+<div class="pricing-tier featured">
+<h4>Annual</h4>
+<div class="price">€249<span>/yr</span></div>
+<p style="color:var(--text-muted);font-size:.9rem;margin:15px 0">Fair use policy</p>
+<ul>
+<li>Unlimited reports*</li>
+<li>Highest priority</li>
+<li>Dedicated support</li>
+<li class="free-highlight">+ H.A.I Invest FREE</li>
+</ul>
+</div>
+</div>
+
+<p style="text-align:center;color:var(--text-muted);font-size:.85rem;margin-top:20px;max-width:900px;margin-left:auto;margin-right:auto">*Subject to AI platform capacity and fair use policy. Typical usage: Monthly subscribers ~20-35 reports/month, Annual subscribers ~20-25 reports/month within reasonable use.</p>
+
+<h4 style="text-align:center;margin:60px 0 30px">H.A.I Invest</h4>
+<div style="max-width:800px;margin:0 auto;text-align:center">
+<div style="background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.3);padding:35px;margin:20px 0">
+<h4 style="border:none;margin-bottom:15px">Monthly Access — €12.99/month</h4>
+<p style="color:var(--text-secondary);line-height:1.8">Unlimited searches* across 50+ cities with weekly updates. Executive Summary reports included.</p>
+<p style="color:#FFA500;margin-top:15px;font-weight:500">50% OFF when bundled with H.A.I Construct Monthly (€6.99/month)</p>
+<p style="color:var(--text-muted);font-size:.85rem;margin-top:12px">*Typical usage: ~12-15 searches + Executive Summaries/month</p>
+</div>
+<div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.3);padding:35px;margin:20px 0">
+<h4 style="border:none;margin-bottom:15px;color:#7DD3AE">Annual Access — €249/year (Both Tools)</h4>
+<p style="color:var(--text-secondary);line-height:1.8"><strong style="color:var(--gold)">H.A.I Construct:</strong> Unlimited reports*<br><strong style="color:var(--gold)">H.A.I Invest:</strong> Unlimited searches* with Executive Summary reports, daily updates</p>
+<p style="color:var(--text-muted);font-size:.85rem;margin-top:12px">*Typical usage: Construct ~20-25 reports/month, Invest ~10 searches/month</p>
+</div>
+</div>
+
+<p style="text-align:center;color:var(--text-muted);font-size:.85rem;margin-top:20px">All services subject to AI platform capacity limits and fair use policy to ensure quality service for all subscribers.</p>
+
+<p style="text-align:center;margin-top:50px"><a href="mailto:office@hiinvestment.info?subject=Enterprise%20Inquiry" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold)">Enterprise pricing available upon request →</a></p>
+</div>
+</div>
+
+<div id="termsModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal('terms')">&times;</span>
+<h3>Terms & Conditions</h3>
+<h4>1. Service Description</h4>
+<p>H.Investments NL B.V. provides AI-powered construction reports (H.A.I Construct) and investment search services (H.A.I Invest). By using our services, you agree to these terms.</p>
+
+<h4>2. Complimentary Trial</h4>
+<p>Trial access includes: H.A.I Construct (3-report allocation) OR H.A.I Invest (3-search allocation with 3 results each + Executive Summary reports) OR Both Apps (3 reports + 3 searches). Limited to one trial per person/email/IP address. All trial allocations subject to AI platform capacity availability. Seller/representative contact details require paid subscription or pay-per-report access.</p>
+
+<h4>3. Subscription & AI Capacity Limits</h4>
+<p><strong>Fair Use Policy:</strong> Monthly and annual subscriptions provide access to report generation and search functionality subject to AI platform capacity limits. While we do not impose fixed numeric quotas, we reserve the right to implement reasonable usage limits to ensure quality service delivery for all subscribers.</p>
+
+<p><strong>Typical Usage Patterns:</strong></p>
+<ul style="list-style:none;padding-left:20px;margin:15px 0">
+<li>• <strong>H.A.I Construct Monthly (€24.99):</strong> Average 20-35 reports/month (soft cap at 40 reports/month)</li>
+<li>• <strong>H.A.I Construct Annual (€249):</strong> Average 20-25 reports/month (soft cap at 25 reports/month)</li>
+<li>• <strong>H.A.I Invest Standalone (€12.99):</strong> Average 12-15 searches + Executive Summaries/month</li>
+<li>• <strong>H.A.I Invest Bundled (€6.99):</strong> Average 10-12 searches + Executive Summaries/month</li>
+<li>• <strong>Annual Both Apps (€249):</strong> Construct 20-25 reports + Invest 8-10 searches/month</li>
+</ul>
+
+<p><strong>Capacity Management:</strong> During periods of high demand, priority is given to: (1) Annual subscribers, (2) Monthly subscribers, (3) Pay-per-report users. Processing times may vary based on platform load. We commit to processing all requests within 48 hours under normal capacity conditions.</p>
+
+<p><strong>Excessive Use:</strong> Use that significantly exceeds typical patterns may be subject to review and reasonable limitations to protect service quality for all users. Users approaching or exceeding soft caps will receive notification before any usage restrictions are applied. We reserve the right to implement temporary processing delays or request upgraded subscription tiers for sustained high-volume usage.</p>
+
+<h4>4. Billing & Commitment Periods</h4>
+<p>Monthly subscriptions require 1-month minimum commitment. Annual subscriptions require 1-year minimum commitment. All fees in Euros (€). Pay-per-report access billed at €4.99 per construction report or €4.99 per investment Executive Summary.</p>
+
+<h4>5. Cancellation & Refunds</h4>
+<p>Subscriptions may be cancelled after minimum commitment period. No refunds for partial periods. Unused report allocations do not roll over and do not entitle users to refunds.</p>
+
+<h4>6. Data Privacy</h4>
+<p>We collect personal information (name, email, company) and technical documents in accordance with GDPR. Data is stored securely and not shared with third parties except as necessary to provide services.</p>
+
+<div class="note-box">
+<p><strong>IMPORTANT DISCLAIMERS</strong></p>
+<p><strong>Not Financial Advice:</strong> All investment opportunities, ROI estimates, and analyses are informational only and do NOT constitute financial, investment, legal, or tax advice. We are not financial advisors. Consult qualified professionals before making investment decisions.</p>
+<p><strong>No Guarantees:</strong> Past performance does not guarantee future results. Projected returns, yields, and forecasts are estimates only. Actual results may differ materially. Real estate markets are subject to risks including economic downturns, market volatility, and regulatory changes.</p>
+<p><strong>Construction Limitations:</strong> AI-generated reports should be reviewed by qualified professionals (architects, engineers, surveyors) before making decisions. We do not warrant accuracy, completeness, or suitability for any specific purpose. Material specifications and cost estimates are approximations.</p>
+<p><strong>AI Platform Limitations:</strong> Service availability and processing times are subject to AI platform capacity, computational limits, and technical constraints. We do not guarantee specific processing speeds or unlimited usage. Quality and availability may vary based on demand.</p>
+<p><strong>Limitation of Liability:</strong> H.Investments NL B.V. is not liable for losses arising from: (a) investment decisions based on our content, (b) inaccuracies in AI-generated content, (c) market changes, (d) third-party data errors, or (e) service interruptions due to capacity constraints.</p>
+<p><strong>Due Diligence Required:</strong> Users must conduct independent due diligence, inspections, legal reviews, and financial analysis before proceeding with any transaction.</p>
+<p><strong>Third-Party Investments:</strong> Investment opportunities may involve third parties. We do not guarantee accuracy, legitimacy, or quality of third-party offerings. Transactions are between user and property owner.</p>
+<p><strong>Regulatory Compliance:</strong> Users are responsible for compliance with all applicable laws, regulations, building codes, zoning requirements, and licensing in their jurisdiction.</p>
+</div>
+
+<h4>7. Intellectual Property</h4>
+<p>Generated reports are licensed to you for your internal use. Commercial redistribution prohibited. Our AI platform and branding remain our exclusive property.</p>
+
+<h4>8. Acceptable Use</h4>
+<p>Prohibited activities include: sharing login credentials, reverse-engineering our AI, uploading malicious content, using services for illegal purposes, creating multiple accounts to abuse trial access, or excessive automated usage that impacts platform capacity for other users.</p>
+
+<h4>9. Service Modifications</h4>
+<p>We may modify pricing, features, capacity limits, or fair use policies with 30 days advance notice. We may discontinue services with 30 days notice. Existing subscriptions honored through current commitment period at agreed pricing.</p>
+
+<h4>10. Platform Availability</h4>
+<p>We strive for maximum uptime but do not guarantee uninterrupted service. Platform may be temporarily unavailable due to maintenance, capacity constraints, or technical issues. No credits or refunds for temporary service interruptions under 48 hours.</p>
+
+<h4>11. Limitation of Liability</h4>
+<p>Total liability shall not exceed amounts paid in the preceding 12 months. We are not liable for indirect, consequential, or punitive damages.</p>
+
+<h4>12. Governing Law</h4>
+<p>These terms are governed by Dutch law. Disputes shall be resolved in Netherlands courts.</p>
+
+<h4>13. Contact</h4>
+<p>Questions: <a href="mailto:office@hiinvestment.info" style="color:var(--gold)">office@hiinvestment.info</a></p>
+<p style="text-align:center;margin-top:40px;color:var(--text-muted);font-size:.9rem">Last Updated: April 2026 | H.Investments NL B.V., Netherlands</p>
+</div>
+</div>
+
+<div id="reportsModal" class="modal">
+<div class="modal-content" style="max-width:1200px">
+<span class="close" onclick="closeModal('reports')">&times;</span>
+<h3>Sample Construction Risk Analysis</h3>
+
+<p style="text-align:center;color:var(--text-muted);margin-bottom:30px">Comprehensive multi-dimensional risk assessment across construction, financial, schedule, and procurement domains</p>
+
+<div class="process-flow">
+<div class="process-step">
+<div class="file-icon">📄</div>
+<h5>Documents Uploaded</h5>
+<p>• Architectural drawings (DWG, 8 files)<br>• Site photos (18 JPG images)<br>• Budget spreadsheet (Excel)<br>• Specifications (PDF, 45 pages)<br>• Previous BOQ (Excel)<br>• Structural calculations (PDF)</p>
+</div>
+<div class="process-step">
+<div class="file-icon">⚙️</div>
+<h5>AI Processing</h5>
+<p>Analyzing drawings, photos, budgets, specs across all 20 report types. Cross-referencing HSEC standards, local regulations, market data.</p>
+</div>
+<div class="process-step">
+<div class="file-icon">✓</div>
+<h5>Comprehensive Report</h5>
+<p>Full Risk Analysis delivered in 3 minutes. Identified 7 critical risks across 4 domains. Detailed recommendations with cost/schedule estimates.</p>
+</div>
+</div>
+
+<div class="sample-card">
+<h4>COMPREHENSIVE RISK ANALYSIS — Mixed-Use Development, Brussels</h4>
+<p style="color:var(--text-muted);margin:15px 0">Project: 899 Chaussée d'Alsemberg | Total Investment: €4.2M | Timeline: 18 months | Overall Risk Score: 6.5/10 (Medium-High)</p>
+
+<div class="metric-highlight">
+<h5>Risk Profile Overview</h5>
+<div class="metric-grid">
+<div class="metric-item">
+<span class="metric-value">6.5/10</span>
+<span class="metric-label">Overall Risk</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">€520K</span>
+<span class="metric-label">Rec. Contingency</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">7</span>
+<span class="metric-label">Critical Risks</span>
+</div>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.3rem;margin:30px 0 20px;border-bottom:2px solid rgba(201,168,76,.3);padding-bottom:10px">I. CONSTRUCTION RISK ANALYSIS</h5>
+
+<div class="risk-section">
+<h5>HIGH RISK — Foundation & Subsurface Conditions</h5>
+<p><strong>Exposure:</strong> €180K-320K potential cost overrun | <strong>Probability:</strong> 65% | <strong>Impact:</strong> CRITICAL</p>
+
+<div class="detail-section">
+<h6>Risk Factors Identified:</h6>
+<p>• Site located in historical Brussels district with undocumented subsurface archaeology potential<br>
+• No geotechnical investigation commissioned to date — zero subsurface knowledge<br>
+• High water table documented at neighboring properties (2.8m depth, seasonal variation +/- 0.4m)<br>
+• Former industrial use: leather tannery operations 1890-1960 (chromium contamination risk)<br>
+• Adjacent building foundation settlement history: 45mm differential movement documented 2018<br>
+• Bedrock depth unknown — could range 8m to 18m based on regional geology<br>
+• Brussels clay layer presents medium to high plasticity (PI 25-40) with shrink-swell potential</p>
+</div>
+
+<div class="detail-section">
+<h6>Cost Impact Analysis:</h6>
+<p>• Base foundation budget: €280,000 (assumed standard strip footings)<br>
+• Contamination remediation: €80K-140K if chromium levels exceed regulatory thresholds<br>
+• Dewatering/groundwater control: €45K-85K for 18-month construction period<br>
+• Piled foundations (if required): additional €120K-180K vs strip footings<br>
+• Underpinning of adjacent structures: €60K-95K contingency allowance recommended</p>
+</div>
+
+<div class="detail-section">
+<h6>Schedule Impact:</h6>
+<p>• Geotechnical investigation: 3-4 weeks (immediate critical path)<br>
+• Contamination remediation (if required): 6-10 weeks delay to site mobilization<br>
+• Design revisions for piled foundations: 4-6 weeks engineering time<br>
+• Total potential schedule exposure: 13-20 weeks to critical path</p>
+</div>
+
+<div class="detail-section">
+<h6>Recommended Mitigation Actions:</h6>
+<p><strong>IMMEDIATE (Pre-Contract):</strong><br>
+• Commission comprehensive Phase II geotechnical investigation (€18,000, 3-week delivery)<br>
+• Include contamination assessment: soil sampling at 2m intervals to 5m depth (€8,000 additional)<br>
+• Engage structural engineer for foundation options study based on geo report findings<br>
+• Secure environmental liability insurance quotation (€12K-18K annual premium estimated)<br><br>
+<strong>BUDGET ALLOCATION:</strong><br>
+• Increase foundation contingency from current 5% (€14K) to 15% minimum (€134K reserve)<br>
+• Allocate €25,000 preliminary budget for contamination remediation planning<br>
+• Reserve €35,000 for potential underpinning works to adjacent property boundary wall<br><br>
+<strong>CONTRACTUAL:</strong><br>
+• Include ground conditions clause with cost/time relief provisions in construction contract<br>
+• Negotiate provisional sum with contractor for foundation options (piled vs strip)<br>
+• Require contractor submission of detailed temporary works design for excavation support</p>
+</div>
+</div>
+
+<div class="risk-section">
+<h5>HIGH RISK — Structural Steel Procurement & Supply Chain</h5>
+<p><strong>Exposure:</strong> 8-14 week schedule delay | <strong>Cost Impact:</strong> €65K-110K | <strong>Probability:</strong> 75%</p>
+
+<div class="detail-section">
+<h6>Supply Chain Analysis:</h6>
+<p>• Total structural steel requirement: 185 tons S355 grade<br>
+• Current European mill lead times: 18-22 weeks (Q2 2026 pricing)<br>
+• Project budget assumption: 12 weeks lead time (outdated Q4 2025 market data)<br>
+• Primary fabricators (Belgium/Netherlands): 4-6 week fabrication backlog<br>
+• CE marking certification: 2-3 weeks administrative timeline<br>
+• Fire protection coating (intumescent): 3-4 weeks spray application + cure time</p>
+</div>
+
+<div class="detail-section">
+<h6>Cost Escalation Factors:</h6>
+<p>• Steel price volatility: +12% Q4 2025 to Q1 2026 (continuing upward trend)<br>
+• Expedited procurement premium: +8-15% for prioritized mill slot<br>
+• Air freight for critical long-lead items: €180-280 per ton vs standard logistics<br>
+• Program acceleration costs: overtime fabrication premium +25-35%<br>
+• Estimated total cost impact: €65,000 (standard delivery) to €110,000 (expedited program)</p>
+</div>
+
+<div class="detail-section">
+<h6>Schedule Mitigation Options:</h6>
+<p><strong>Option A — Early Procurement (RECOMMENDED):</strong><br>
+• Place steel order immediately with 20% deposit (€92,000)<br>
+• Secure mill slot for June 2026 delivery (current 19-week lead time)<br>
+• Cost premium: €35,000 | Schedule protection: 8 weeks recovered<br><br>
+<strong>Option B — Design Optimization:</strong><br>
+• Engage structural engineer to review for modular/prefab alternatives<br>
+• Investigate timber/glulam hybrid options for non-critical spans<br>
+• Potential steel tonnage reduction: 15-25% (28-46 tons)<br>
+• Engineering cost: €15,000 | Material cost neutral to +5%<br><br>
+<strong>Option C — Dual Sourcing:</strong><br>
+• Split order between two fabricators (reduce single-source dependency)<br>
+• Accept non-standard connection details for supply flexibility<br>
+• Additional engineering coordination: €8,000 | Risk reduction: 40%</p>
+</div>
+</div>
+
+<div class="risk-section">
+<h5>MEDIUM-HIGH RISK — MEP Coordination & Ceiling Void Conflicts</h5>
+<p><strong>Exposure:</strong> €45K-85K rework + 3-6 week delay | <strong>Probability:</strong> 55% | <strong>Impact:</strong> MEDIUM</p>
+
+<div class="detail-section">
+<h6>Coordination Gaps Identified:</h6>
+<p>• Zero BIM clash detection conducted to date between structural/architectural/MEP disciplines<br>
+• Residential unit ceiling voids: 600mm constrained space (insufficient for uncoordinated services)<br>
+• MEP design: separate consultants with no integrated coordination protocol<br>
+• Structural beam depths: 400-500mm in primary spans (reduces available MEP routing to 100-200mm)<br>
+• Ductwork sizing for HVAC: 350mm×200mm minimum (current architectural allowance 250mm height)<br>
+• Fire-rated penetrations: 140+ locations requiring coordination (none detailed to date)</p>
+</div>
+
+<div class="detail-section">
+<h6>Clash Probability Assessment:</h6>
+<p>Based on comparable projects without BIM coordination:<br>
+• Minor clashes (field-resolvable): 60-85 instances expected<br>
+• Major clashes (requiring design changes): 15-25 instances expected<br>
+• Critical clashes (affecting structural elements): 3-7 instances expected<br>
+• Average rework cost per major clash: €2,800-4,200 (material + labor + schedule)<br>
+• Average rework cost per critical clash: €8,500-12,000</p>
+</div>
+
+<div class="detail-section">
+<h6>Recommended Actions:</h6>
+<p><strong>IMMEDIATE:</strong><br>
+• Commission federated BIM model clash detection analysis (€12,000, 2-week delivery)<br>
+• Conduct interdisciplinary coordination workshop: structural/MEP/architecture (€3,500)<br>
+• Establish weekly coordination meetings during detailed design phase<br><br>
+<strong>DESIGN PHASE:</strong><br>
+• Require MEP shop drawings submission 4 weeks prior to affected trade installation<br>
+• Implement mandatory 3-day coordination review window for all shop drawings<br>
+• Establish RFI (Request for Information) fast-track process: 48-hour response commitment<br><br>
+<strong>BUDGET:</strong><br>
+• Allocate €55,000 MEP coordination contingency (mid-range of €45K-85K exposure)<br>
+• Reserve 4 weeks float in MEP rough-in schedule for coordination resolution</p>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.3rem;margin:40px 0 20px;border-bottom:2px solid rgba(201,168,76,.3);padding-bottom:10px">II. FINANCIAL RISK ANALYSIS</h5>
+
+<div class="risk-section">
+<h5>MEDIUM RISK — Budget Adequacy & Contingency Allocation</h5>
+<p><strong>Current Contingency:</strong> €210,000 (5% of €4.2M) | <strong>Recommended:</strong> €520,000 (12.4%) | <strong>Shortfall:</strong> €310,000</p>
+
+<div class="detail-section">
+<h6>Budget Stress Testing:</h6>
+<p><strong>Optimistic Scenario (20% probability):</strong><br>
+• No major ground conditions issues | Standard procurement lead times | Minor coordination issues only<br>
+• Total contingency draw: €125,000 (60% of current allocation)<br>
+• Final cost: €4.125M | Variance: +3%<br><br>
+<strong>Base Case Scenario (50% probability):</strong><br>
+• Moderate contamination remediation | Steel procurement delays (partial) | Typical MEP clashes<br>
+• Total contingency draw: €340,000 (162% of current allocation = €130K overrun)<br>
+• Final cost: €4.340M | Variance: +8.1%<br><br>
+<strong>Pessimistic Scenario (30% probability):</strong><br>
+• Significant ground issues requiring piled foundations | Full steel delay + price escalation | Major MEP rework<br>
+• Total contingency draw: €585,000 (279% of current allocation = €375K overrun)<br>
+• Final cost: €4.585M | Variance: +13.7%</p>
+</div>
+
+<div class="detail-section">
+<h6>Cash Flow Impact:</h6>
+<p>• Month 3-4: Geotechnical investigation + potential remediation (€100K-220K early draw)<br>
+• Month 6: Steel procurement deposit + expedite premium (€92K-127K)<br>
+• Month 10-12: MEP coordination rework (€45K-85K)<br>
+• Month 16-18: Final account contingency drawdown (€83K-153K)<br><br>
+<strong>Working Capital Requirement:</strong> Increase from budgeted €180K to minimum €420K to manage peak exposure periods</p>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.3rem;margin:40px 0 20px;border-bottom:2px solid rgba(201,168,76,.3);padding-bottom:10px">III. SCHEDULE RISK ANALYSIS</h5>
+
+<div class="risk-section">
+<h5>MEDIUM-HIGH RISK — Critical Path Dependencies</h5>
+<p><strong>Baseline Schedule:</strong> 18 months | <strong>Risk-Adjusted:</strong> 21-24 months | <strong>Exposure:</strong> 3-6 months</p>
+
+<div class="detail-section">
+<h6>Critical Path Analysis:</h6>
+<p><strong>Path 1 — Foundations (Months 1-4):</strong><br>
+• Geotechnical investigation: 3 weeks<br>
+• Design revisions (if required): 4-6 weeks<br>
+• Contamination remediation (if required): 6-10 weeks<br>
+• Foundation construction: 8-10 weeks<br>
+• <strong>Total float consumed by ground risks: 13-20 weeks</strong><br><br>
+<strong>Path 2 — Structural Frame (Months 4-9):</strong><br>
+• Steel procurement: currently 18-22 weeks (vs 12 weeks budgeted = 6-10 week exposure)<br>
+• Steel erection: 6 weeks<br>
+• Slab construction: 8 weeks<br>
+• <strong>Total float consumed by steel risks: 6-10 weeks</strong><br><br>
+<strong>Path 3 — MEP Installation (Months 10-16):</strong><br>
+• Coordination resolution: 3-4 weeks added to rough-in phase<br>
+• Rework for clashes: 2-3 weeks<br>
+• <strong>Total float consumed by MEP risks: 5-7 weeks</strong></p>
+</div>
+
+<div class="detail-section">
+<h6>Cumulative Schedule Impact:</h6>
+<p>• Baseline 18-month program has 3 weeks total float<br>
+• Risk-adjusted exposure: 24-37 weeks of potential delays<br>
+• Recommended program: 21-24 months with aggressive risk mitigation<br>
+• Liquidated damages exposure (if applicable): €15,000 per week beyond month 21</p>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.3rem;margin:40px 0 20px;border-bottom:2px solid rgba(201,168,76,.3);padding-bottom:10px">IV. PROCUREMENT & VENDOR RISK</h5>
+
+<div class="detail-section">
+<h6>Long-Lead Item Register (Partial List):</h6>
+<p><strong>CRITICAL PATH ITEMS (>12 weeks):</strong><br>
+• Structural steel: 18-22 weeks current market<br>
+• Curtain wall system: 16-18 weeks (fabrication + delivery)<br>
+• Passenger elevators (2 No.): 20-24 weeks<br>
+• Main electrical switchgear: 14-16 weeks<br>
+• HVAC chillers: 12-14 weeks<br><br>
+<strong>SUPPLY RISK ASSESSMENT:</strong><br>
+• Single-source vendors: 6 critical packages (concentration risk HIGH)<br>
+• International suppliers: 40% of major packages (Brexit/customs exposure)<br>
+• Price validity: Most quotations 30-60 days only (escalation risk MEDIUM-HIGH)<br><br>
+<strong>MITIGATION:</strong><br>
+• Place orders for all 12+ week items within 30 days of contract signature<br>
+• Negotiate extended price validity (+90 days) with 5% premium<br>
+• Establish approved equals list for all single-source specifications</p>
+</div>
+
+<div style="background:rgba(74,222,128,.05);border:1px solid rgba(74,222,128,.3);padding:30px;margin:40px 0;border-radius:4px">
+<h5 style="color:#7DD3AE;font-size:1.4rem;margin-bottom:20px;border:none">OVERALL RISK ASSESSMENT & STRATEGIC RECOMMENDATION</h5>
+<p style="line-height:1.9;color:var(--text-secondary)">
+<strong style="color:var(--gold-light)">Current Risk Profile:</strong> 6.5/10 (Medium-High) — Project exhibits elevated risk across foundation conditions, procurement lead times, and coordination complexity. Current contingency allocation of €210K (5%) is <strong>inadequate</strong> for identified exposure levels.<br><br>
+
+<strong style="color:var(--gold-light)">Critical Actions Required:</strong><br>
+1. <strong>Increase contingency reserve to minimum €520K (12.4%)</strong> to align with risk-adjusted exposure<br>
+2. <strong>Commission immediate geotechnical investigation</strong> (€18K investment, 65% risk reduction on €180K-320K exposure)<br>
+3. <strong>Place structural steel order within 14 days</strong> (20% deposit €92K, 8-week schedule protection)<br>
+4. <strong>Implement BIM coordination protocol</strong> (€12K investment, 55% risk reduction on €45K-85K exposure)<br><br>
+
+<strong style="color:var(--gold-light)">Risk-Adjusted Forecast:</strong><br>
+• <strong>Budget:</strong> €4.34M (+8.1% from baseline) in base case scenario<br>
+• <strong>Schedule:</strong> 21-22 months (vs 18-month baseline) with proactive mitigation<br>
+• <strong>Residual Risk Score:</strong> 4.5/10 (Medium-Low) achievable with recommended actions<br><br>
+
+<strong style="color:#7DD3AE">ROI of Risk Mitigation:</strong> €42K immediate investment (geo + BIM + steel deposit) protects against €290K-515K combined exposure = 7-12× return on proactive risk management spend.
+</p>
+</div>
+
+<p style="text-align:center;margin-top:40px;color:var(--text-muted);font-size:.9rem;font-style:italic">— Comprehensive Risk Analysis Generated by H.A.I Construct Platform | 20 Integrated Report Types —</p>
+
+</div>
+</div>
+</div>
+
+<div id="resultsModal" class="modal">
+<div class="modal-content" style="max-width:1200px">
+<span class="close" onclick="closeModal('results')">&times;</span>
+<h3>Sample Investment Search Results</h3>
+
+<div class="criteria-box">
+<h5>🔍 Your Search Criteria:</h5>
+<div class="criteria-grid">
+<div class="criteria-item"><strong>Available Capital:</strong> €350,000</div>
+<div class="criteria-item"><strong>Loan Capacity:</strong> €2.5M (pre-approved)</div>
+<div class="criteria-item"><strong>Interest Rate:</strong> 4.2% fixed 10-year</div>
+<div class="criteria-item"><strong>Expected Annual Return:</strong> 12-16%</div>
+<div class="criteria-item"><strong>Risk Tolerance:</strong> Medium</div>
+<div class="criteria-item"><strong>Property Type:</strong> Residential</div>
+<div class="criteria-item"><strong>Location Preference:</strong> Western Europe</div>
+<div class="criteria-item"><strong>Investment Structure:</strong> Solo or 10% group participation</div>
+</div>
+<p style="text-align:center;margin-top:20px;color:var(--gold);font-size:1.05rem">✓ 3 Matches Found — Showing Top Results</p>
+</div>
+
+<div style="text-align:center;margin:30px 0">
+<div class="network-badge">
+<strong>🏢 Result #1 — H.Investments NL B.V. Network Live Project</strong>
+</div>
+</div>
+
+<div class="sample-card">
+<h4>CUESMES PARC — Residential Conversion Project</h4>
+<p style="color:var(--text-muted);margin:15px 0">Rue Jean Jaurès 103, 7033 Cuesmes, Belgium | €5.6M Total Investment | 21.5% Gross Margin | €1.535M Projected Return</p>
+<p style="margin-top:15px;line-height:1.8;padding:15px;background:rgba(74,222,128,.08);border-radius:4px"><strong style="color:#7DD3AE">✓ MATCHES YOUR CRITERIA:</strong> Investment €320K (10% stake) within your capital range | 21.5% gross margin exceeds 12-16% target | Shovel-ready with permits obtained | Medium risk profile | Western Europe location</p>
+
+<div class="metric-highlight">
+<h5>Key Investment Metrics</h5>
+<div class="metric-grid">
+<div class="metric-item">
+<span class="metric-value">€320K</span>
+<span class="metric-label">Min. Investment (10%)</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">21.5%</span>
+<span class="metric-label">Gross Margin</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">18 mo</span>
+<span class="metric-label">Project Timeline</span>
+</div>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.1rem;margin:25px 0 12px">Project Highlights:</h5>
+<p style="line-height:1.8">• Former school building conversion into 18-unit 'Les Tuileries' residential complex<br>
+• Part of proven 6-entity Cuesmes Parc development (adjacent buildings sold successfully)<br>
+• Building permit obtained March 2021 — significant regulatory de-risking completed<br>
+• ING Belgium commissioned expert valuation — institutional validation<br>
+• Bonus 450 m² annex building included (uncaptured upside potential)</p>
+
+<button class="sample-btn" style="margin:20px auto;display:block" onclick="alert('Executive Summary available to subscribers. Full financial breakdown, seller/representative contact details, architectural plans, permit documents, and expert appraisals available via subscription (monthly €12.99 or annual €249) or pay-per-report access (€4.99).')">View Full Executive Summary</button>
+</div>
+
+<div class="exec-summary">
+<h4>Executive Summary — Cuesmes Parc Residential Conversion</h4>
+
+<div class="section">
+<h5>Investment Overview</h5>
+<ul>
+<li><strong>Property Type:</strong> Former school (Bloc A / Les Tuileries) to residential conversion</li>
+<li><strong>Location:</strong> Rue Jean Jaurès 103, 7033 Cuesmes, Mons, Belgium</li>
+<li><strong>Total Development Cost:</strong> €5,600,000</li>
+<li><strong>Projected Revenue:</strong> €7,135,000 (2,290 m² @ €3,100/m²)</li>
+<li><strong>Gross Margin:</strong> €1,535,000 (21.5% return)</li>
+<li><strong>Minimum Investment:</strong> €320,000 (10% equity stake) — WITHIN YOUR CAPITAL RANGE</li>
+<li><strong>Project Timeline:</strong> 18-24 months (permit to completion)</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Development Units — 'Les Tuileries' Main Building</h5>
+<ul>
+<li><strong>Total Units:</strong> 18 residential apartments | 2,290 m² total surface</li>
+<li><strong>Ground Floor:</strong> 4× 2-bedroom apartments (70-85 m² each)</li>
+<li><strong>First Floor:</strong> 8× 2-bedroom + 2× 3-bedroom apartments</li>
+<li><strong>Second Floor:</strong> 4× 2-bedroom duplex apartments</li>
+<li><strong>Bonus Asset:</strong> 450 m² annex building (requires separate permit — additional upside not in base financials)</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Legal & Regulatory Status</h5>
+<ul>
+<li><strong>Building Permit:</strong> Obtained March 2021 (validation status requires verification)</li>
+<li><strong>Fire Safety Clearance:</strong> Full approval from local fire service</li>
+<li><strong>Documentation:</strong> Complete architectural plans at permit stage, PEB energy study, expert appraisal</li>
+<li><strong>Bank Validation:</strong> ING Belgium commissioned independent expert valuation (October 2022, Ref. 22.280.1)</li>
+<li><strong>Part of Proven Development:</strong> Cuesmes Parc 6-entity masterplan with 2 residential buildings + 5 homes already built and sold</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Financial Breakdown</h5>
+<ul>
+<li><strong>Land & Acquisition:</strong> €1,100,000</li>
+<li><strong>Construction Budget:</strong> €3,500,000 (requires independent QS review)</li>
+<li><strong>Professional Fees & Permits:</strong> €600,000</li>
+<li><strong>Marketing & Sales:</strong> €300,000</li>
+<li><strong>Financial Costs:</strong> €40,000</li>
+<li><strong>Contingency:</strong> €60,000</li>
+<li><strong>Total Cost Base:</strong> €5,600,000</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Revenue Model</h5>
+<ul>
+<li><strong>Saleable Surface:</strong> 2,290 m²</li>
+<li><strong>Market Rate:</strong> €3,100/m² (Cuesmes/Mons validated pricing — requires current comparable analysis)</li>
+<li><strong>Gross Revenue:</strong> €7,135,000</li>
+<li><strong>Development Margin:</strong> €1,535,000 (21.5% gross)</li>
+<li><strong>Your 10% Return:</strong> €153,500 on €320,000 investment = 48% total return over 18-24 months</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Investment Strengths</h5>
+<ul>
+<li>Shovel-ready project with building permit already secured (bypass lengthy approval process)</li>
+<li>Bank-grade asset: ING Belgium expert valuation provides institutional validation</li>
+<li>Proven micro-market: Part of 6-entity development with adjacent buildings successfully built and sold</li>
+<li>450 m² bonus annex included in land price (uncaptured upside not reflected in base case)</li>
+<li>Stable Belgian residential market in Mons metropolitan area</li>
+<li>Motivated seller (developer exit due to health reasons) — potential for favorable negotiation</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Risk Factors & KPI Requirements</h5>
+<ul>
+<li><strong>Permit Validity:</strong> Building permit dated March 2021 — verify current validity and potential renewal requirements</li>
+<li><strong>Budget Validation:</strong> €3.5M construction cost requires independent quantity surveyor review before commitment</li>
+<li><strong>Market Pricing:</strong> €3,100/m² pricing should be validated against current Cuesmes/Mons market comparables (2026 rates)</li>
+<li><strong>No Current Revenue:</strong> Pure development play with execution risk — no occupancy income during construction</li>
+<li><strong>Annex Permit:</strong> 450 m² annex requires separate new building permit (timeline and approval risk)</li>
+<li><strong>Financial Costs:</strong> Budgeted €40,000 appears conservative for €5.6M project scale — verify financing assumptions</li>
+</ul>
+</div>
+
+<div class="section">
+<h5>Strategic Recommendation</h5>
+<p style="line-height:1.9;padding:20px;background:rgba(74,222,128,.05);border-left:3px solid #7DD3AE;margin:20px 0">
+Cuesmes Parc represents a <strong>shovel-ready residential development opportunity</strong> in a proven micro-market with full permitting, architectural, and expert appraisal documentation in place. The gross margin of ~21.5% and €1.535M projected return on €5.6M cost base is <strong>competitive for Belgian residential conversion projects</strong>. The additional 450 m² annex represents meaningful uncaptured upside not reflected in base case financials.<br><br>
+
+<strong>Recommended Next Steps:</strong><br>
+1. Legal KPI review on permit validity and land title<br>
+2. Independent quantity surveyor review of €3.5M construction cost<br>
+3. Market comparable analysis for Cuesmes/Mons at €3,100/m² current rates<br>
+4. Site visit and engagement with development team<br><br>
+
+<strong>Investment Grade:</strong> B+ (Medium Risk) — Aligns with your medium risk tolerance. Project offers attractive returns with proper KPI analysis and risk mitigation.
+</p>
+</div>
+
+<div class="note-box">
+<p><strong>📧 Complete Documentation & Seller Contact Information</strong></p>
+<p>Full architectural plans (UNA|GR Architectes edition 14-06-2024), building permit documentation, PEB energy study, ING Belgium expert appraisal (Ref. 22.280.1), floor plans at permit stage, site implantation plans, and seller/developer contact details available to subscribers (monthly €12.99 or annual €249) or via pay-per-report access (€4.99 per Executive Summary).</p>
+</div>
+</div>
+
+<div class="sample-card">
+<h4>Result #2 — Luxury Apartments, Berlin Mitte</h4>
+<p style="color:var(--text-muted);margin:15px 0">Prime Mitte Location | €3.2M Total | 14.5% Annual ROI | Minimum Investment: €320K (10% stake)</p>
+<p style="margin-top:15px;line-height:1.8;padding:15px;background:rgba(74,222,128,.08);border-radius:4px"><strong style="color:#7DD3AE">✓ MATCHES YOUR CRITERIA:</strong> €320K matches your capital | 14.5% ROI exceeds 12% target | Medium risk | Residential | Western Europe | Financing available at your pre-approved terms</p>
+
+<div class="metric-highlight">
+<h5>Key Investment Metrics</h5>
+<div class="metric-grid">
+<div class="metric-item">
+<span class="metric-value">€320K</span>
+<span class="metric-label">Min. Investment (10%)</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">14.5%</span>
+<span class="metric-label">Annual ROI</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">100%</span>
+<span class="metric-label">Occupancy</span>
+</div>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.1rem;margin:25px 0 12px">Investment Highlights:</h5>
+<p style="line-height:1.8">• 12 fully renovated apartments 450m from Alexanderplatz (December 2023 completion)<br>
+• 100% occupied with 2.7-year average tenant tenure — stable income stream<br>
+• Off-market opportunity at 8% below market valuation (€3,810/m² vs €4,150/m² comparables)<br>
+• Professional property management included | Current rents 12% below market (upside potential)<br>
+• 5-year hold strategy: projected 40% appreciation to €4.5M exit value</p>
+
+<h5 style="color:var(--gold);font-size:1.1rem;margin:25px 0 12px">Financial Structure:</h5>
+<p style="line-height:1.8">• Acquisition: €3.2M | Your equity: €320K (10%)<br>
+• Financing: €2.88M loan @ 4.2% = €174K annual debt service<br>
+• Net Operating Income: €198K annually (covers debt service + €24K surplus)<br>
+• Your annual cash return: €19,800 (6.2% cash-on-cash) + appreciation upside<br>
+• Investment Grade: A– (Low-Medium Risk) — aligns with your medium risk tolerance</p>
+
+<div class="note-box">
+<p><strong>📧 Full Executive Summary & Seller Contact</strong></p>
+<p>Complete KPI package, unit mix breakdown, rental roll, property management details, and seller/representative contact available to subscribers (monthly €12.99 or annual €249) or via pay-per-report access (€4.99).</p>
+</div>
+</div>
+
+<div class="sample-card">
+<h4>Result #3 — Boutique Hotel, Barcelona Gothic Quarter</h4>
+<p style="color:var(--text-muted);margin:15px 0">18-Room Hotel | €2.1M Total | 16.8% Annual ROI | Minimum Investment: €210K (10% stake)</p>
+<p style="margin-top:15px;line-height:1.8;padding:15px;background:rgba(74,222,128,.08);border-radius:4px"><strong style="color:#7DD3AE">✓ MATCHES YOUR CRITERIA:</strong> €210K within your capital range | 16.8% ROI exceeds target | Tourist license secured | Western Europe | Medium risk hospitality sector</p>
+
+<div class="metric-highlight">
+<h5>Key Investment Metrics</h5>
+<div class="metric-grid">
+<div class="metric-item">
+<span class="metric-value">€210K</span>
+<span class="metric-label">Min. Investment (10%)</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">16.8%</span>
+<span class="metric-label">Annual ROI</span>
+</div>
+<div class="metric-item">
+<span class="metric-value">82%</span>
+<span class="metric-label">Avg. Occupancy</span>
+</div>
+</div>
+</div>
+
+<h5 style="color:var(--gold);font-size:1.1rem;margin:25px 0 12px">Investment Highlights:</h5>
+<p style="line-height:1.8">• Prime Gothic Quarter location 200m from Barcelona Cathedral<br>
+• Tourist license secured (increasingly difficult to obtain in Barcelona)<br>
+• 82% average occupancy 2025 | €142 Revenue Per Available Room (RevPAR)<br>
+• 4.8/5 rating across 1,200+ guest reviews — excellent reputation<br>
+• Professional operator under management contract | €180K renovation completed 2024<br>
+• Barcelona: 9.1M annual visitors with sustained tourism growth trend</p>
+
+<h5 style="color:var(--gold);font-size:1.1rem;margin:25px 0 12px">Financial Performance:</h5>
+<p style="line-height:1.8">• Total Revenue: €352K annually (18 rooms × 82% occ × €142 RevPAR)<br>
+• Operating Expenses: 45% of revenue (€158K) — best-in-class efficiency<br>
+• Net Operating Income: €194K | Your 10% share: €19,400 annually<br>
+• Cash-on-cash return: 9.2% + asset appreciation potential<br>
+• Exit strategy: Strong buyer demand for licensed hotels in Gothic Quarter</p>
+
+<div class="note-box">
+<p><strong>📧 Full Executive Summary & Operator Contact</strong></p>
+<p>Detailed operating history, occupancy trends, guest demographic analysis, management contract terms, and seller/operator contact available to subscribers (monthly €12.99 or annual €249) or via pay-per-report access (€4.99).</p>
+</div>
+</div>
+
+<div style="background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.3);padding:30px;margin:40px 0;text-align:center">
+<h5 style="color:var(--gold);font-size:1.3rem;margin-bottom:15px">Start Your Free Trial to Access Full Details</h5>
+<p style="color:var(--text-secondary);line-height:1.8;margin-bottom:20px">Get 3 comprehensive searches with top 3 results each, complete Executive Summary reports, and full access to seller/representative contact information for all matching opportunities.</p>
+<button class="cta-primary" onclick="closeModal('results');showSignupModal('invest')">Start Free Trial Now</button>
+</div>
+
+<p style="text-align:center;margin-top:40px;color:var(--text-muted);font-size:.9rem;font-style:italic">— Investment Search Results Generated by H.A.I Invest Platform | H.Investments NL B.V. Network —</p>
+</div>
+</div>
+
+<script>
+var currentService='';
+function showTermsModal(){document.getElementById('termsModal').classList.add('show')}
+function showPricingModal(){document.getElementById('pricingModal').classList.add('show')}
+function showSignupModal(s){currentService=s;document.getElementById('signupModal').classList.add('show');document.getElementById('successMessage').style.display='none';document.getElementById('app1Trial').style.display=s==='construct'?'block':'none';document.getElementById('app2Trial').style.display=s==='invest'?'block':'none';document.getElementById('bothTrial').style.display=s==='both'?'block':'none'}
+function showSampleModal(t){document.getElementById(t==='reports'?'reportsModal':'resultsModal').classList.add('show')}
+function closeModal(t){document.getElementById(t==='pricing'?'pricingModal':t==='terms'?'termsModal':t==='signup'?'signupModal':t==='reports'?'reportsModal':'resultsModal').classList.remove('show')}
+function handleSignup(e){
+e.preventDefault();
+if(!document.getElementById('agreeTerms').checked){alert('Please agree to Terms & Conditions');return}
+var name=document.getElementById('fullName').value;
+var email=document.getElementById('email').value;
+var company=document.getElementById('company').value;
+var pass=document.getElementById('password').value;
+var confirmPass=document.getElementById('confirmPassword').value;
+if(pass!==confirmPass){alert('Passwords do not match');return}
+if(pass.length<8){alert('Password must be at least 8 characters');return}
+window.location.href='mailto:office@hiinvestment.info?subject=Trial%20Access%20Request%20-%20'+currentService+'&body=Service:%20'+currentService+'%0D%0AName:%20'+encodeURIComponent(name)+'%0D%0AEmail:%20'+encodeURIComponent(email)+'%0D%0ACompany:%20'+encodeURIComponent(company);
+document.getElementById('signupForm').style.display='none';
+document.getElementById('successMessage').style.display='block'
+}
+window.onclick=function(e){if(e.target.classList.contains('modal'))e.target.classList.remove('show')}
+</script>
+</body>
+</html>
